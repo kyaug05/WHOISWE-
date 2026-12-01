@@ -755,353 +755,7 @@
     }
 
     /* ==========================================================================
-       9. GRACEFUL CANVAS FALLBACK & CURATOR ASSET LOADER DRAWER
-       ========================================================================== */
-    .artwork-fallback {
-      display: none;
-      width: 100%;
-      min-height: 240px;
-      padding: 28px 20px;
-      background-color: var(--bg-stone);
-      border: 1px dashed #bdbdb8;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .artwork-fallback:hover {
-      background-color: #f0f0ec;
-      border-color: var(--ink-black);
-    }
-
-    .artwork-fallback.visible {
-      display: flex;
-    }
-
-    .fallback-badge {
-      font-family: var(--font-title);
-      font-weight: 900;
-      font-size: 0.65rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .fallback-title {
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--ink-black);
-      margin-bottom: 6px;
-    }
-
-    .fallback-filename {
-      font-family: var(--font-body);
-      font-size: 0.7rem;
-      color: var(--ink-muted);
-      word-break: break-word;
-      margin-bottom: 12px;
-    }
-
-    .fallback-action {
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-black);
-      border: 1px solid var(--ink-black);
-      padding: 5px 10px;
-      background: var(--bg-white);
-    }
-
-    /* Floating Curator Asset Loader Pill (Bottom-Right) */
-    .curator-loader-pill {
-      position: fixed;
-      bottom: 22px;
-      right: 24px;
-      z-index: 120;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--ink-black);
-      color: var(--bg-white);
-      border: 1px solid var(--ink-black);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-      transition: transform 0.2s ease, opacity 0.25s ease, background-color 0.2s ease;
-    }
-
-    .curator-loader-pill:hover {
-      transform: translateY(-2px);
-      background-color: #262626;
-    }
-
-    .curator-loader-pill .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #f59e0b;
-    }
-
-    .curator-loader-pill.all-loaded .status-dot {
-      background-color: #22c55e;
-    }
-
-    body.presentation-mode .curator-loader-pill,
-    body.presentation-mode .gallery-nav {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Subtle Presentation Mode Exit Hot-Zone in bottom-right corner */
-    .presentation-restore-btn {
-      position: fixed;
-      bottom: 10px;
-      right: 10px;
-      z-index: 119;
-      opacity: 0;
-      pointer-events: none;
-      font-family: var(--font-title);
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--ink-black);
-      border: 1px solid var(--hairline);
-      padding: 4px 8px;
-      cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-
-    body.presentation-mode .presentation-restore-btn {
-      pointer-events: auto;
-    }
-
-    body.presentation-mode .presentation-restore-btn:hover {
-      opacity: 1;
-    }
-
-    /* Asset Loader Drawer Overlay */
-    .asset-drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 180;
-      background: rgba(17, 17, 17, 0.45);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-    }
-
-    .asset-drawer-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .asset-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 190;
-      width: 100%;
-      max-width: 460px;
-      background-color: var(--bg-white);
-      border-left: 1px solid var(--hairline);
-      box-shadow: -16px 0 44px rgba(0, 0, 0, 0.12);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(100%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .asset-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 24px 26px 18px;
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-title {
-      font-family: var(--font-title);
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .drawer-close-btn {
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background: transparent;
-      border: 1px solid var(--hairline);
-      padding: 6px 12px;
-      cursor: pointer;
-    }
-
-    .drawer-controls {
-      padding: 18px 26px;
-      background-color: var(--bg-stone);
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .drawer-desc {
-      font-family: var(--font-body);
-      font-size: 0.75rem;
-      color: var(--ink-charcoal);
-      line-height: 1.55;
-    }
-
-    .bulk-upload-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 12px 16px;
-      background-color: var(--ink-black);
-      color: var(--bg-white);
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-      border: none;
-      text-align: center;
-    }
-
-    .bulk-upload-btn:hover {
-      background-color: #2b2b2b;
-    }
-
-    .drawer-sub-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .drawer-mini-btn {
-      flex: 1;
-      padding: 8px 10px;
-      background-color: var(--bg-white);
-      color: var(--ink-black);
-      border: 1px solid var(--hairline);
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .drawer-mini-btn:hover {
-      border-color: var(--ink-black);
-    }
-
-    .drawer-slot-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 26px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .slot-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border: 1px solid var(--hairline);
-      background-color: var(--bg-white);
-    }
-
-    .slot-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .slot-name {
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.78rem;
-      color: var(--ink-black);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .slot-status-badge {
-      font-size: 0.6rem;
-      padding: 2px 6px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      background-color: #fef3c7;
-      color: #92400e;
-    }
-
-    .slot-status-badge.ready {
-      background-color: #dcfce7;
-      color: #166534;
-    }
-
-    .slot-file-hint {
-      font-family: var(--font-body);
-      font-size: 0.67rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .slot-upload-label {
-      font-family: var(--font-title);
-      font-weight: 700;
-      font-size: 0.65rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      border: 1px solid var(--ink-black);
-      background-color: var(--bg-white);
-      color: var(--ink-black);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .slot-upload-label:hover {
-      background-color: var(--ink-black);
-      color: var(--bg-white);
-    }
-
-    /* ==========================================================================
-       10. FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3)
+       9. FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3 & REVEALED FINALE)
        ========================================================================== */
     .lightbox-modal {
       position: fixed;
@@ -1304,7 +958,6 @@
         <figure class="exhibit1-col-left">
           <div
             class="museum-frame-matted artwork-trigger"
-            data-asset-id="biles"
             data-lightbox-src="Simone Biles - Team Usa - Paris 2024.jpg"
             data-lightbox-caption="Jordi Ferrándiz — Team USA Paris (2024), Digital Illustration"
             tabindex="0"
@@ -1313,15 +966,8 @@
           >
             <img
               src="Simone Biles - Team Usa - Paris 2024.jpg"
-              data-asset-id="biles"
               alt="Simone Biles holding Olympic gold medal, Team USA Paris 2024"
             />
-            <div class="artwork-fallback" data-fallback-for="biles">
-              <span class="fallback-badge">Exhibit 01 // Piece 01</span>
-              <span class="fallback-title">Team USA Paris (2024)</span>
-              <span class="fallback-filename">Simone Biles - Team Usa - Paris 2024.jpg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Jordi Ferrándiz</span>
@@ -1334,7 +980,6 @@
         <figure class="exhibit1-col-center">
           <div
             class="museum-frame-matted artwork-trigger"
-            data-asset-id="wiley"
             data-lightbox-src="1935 willey college debate team.webp"
             data-lightbox-caption="Wiley College Debate Team (&quot;The Varsity&quot;) — Hobart Jarrett, Henry Heights, J. Leonard Farmer Jr. (1935), Archival Photograph"
             tabindex="0"
@@ -1343,15 +988,8 @@
           >
             <img
               src="1935 willey college debate team.webp"
-              data-asset-id="wiley"
               alt="The Varsity: 1935 Wiley College Debate Team — Hobart Jarrett, Henry Heights, J. Leonard Farmer Jr."
             />
-            <div class="artwork-fallback" data-fallback-for="wiley">
-              <span class="fallback-badge">Exhibit 01 // Piece 02</span>
-              <span class="fallback-title">1935 Wiley College Debate Team</span>
-              <span class="fallback-filename">1935 willey college debate team.webp</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Wiley College Debate Team ("The Varsity")</span>
@@ -1364,7 +1002,6 @@
         <figure class="exhibit1-col-right">
           <div
             class="museum-frame-matted artwork-trigger"
-            data-asset-id="aspiration"
             data-lightbox-src="Aspiration, 1936, Oil Painting, Aaron Douglas.jpg"
             data-lightbox-caption="Aaron Douglas — Aspiration (1936), Oil on canvas"
             tabindex="0"
@@ -1373,15 +1010,8 @@
           >
             <img
               src="Aspiration, 1936, Oil Painting, Aaron Douglas.jpg"
-              data-asset-id="aspiration"
               alt="Aspiration, 1936 oil painting by Aaron Douglas"
             />
-            <div class="artwork-fallback" data-fallback-for="aspiration">
-              <span class="fallback-badge">Exhibit 01 // Piece 03</span>
-              <span class="fallback-title">Aspiration (1936)</span>
-              <span class="fallback-filename">Aspiration, 1936, Oil Painting, Aaron Douglas.jpg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Aaron Douglas</span>
@@ -1412,7 +1042,6 @@
         <figure class="exhibit2-col-left">
           <div
             class="museum-unframed artwork-trigger"
-            data-asset-id="sunshine"
             data-lightbox-src="negro sunshine.jpeg"
             data-lightbox-caption="Glenn Ligon — Warm Broad Glow (2005), Neon and paint"
             tabindex="0"
@@ -1421,15 +1050,8 @@
           >
             <img
               src="negro sunshine.jpeg"
-              data-asset-id="sunshine"
               alt="Warm Broad Glow neon installation by Glenn Ligon, 2005"
             />
-            <div class="artwork-fallback" data-fallback-for="sunshine">
-              <span class="fallback-badge">Exhibit 02 // Piece 01</span>
-              <span class="fallback-title">Warm Broad Glow (2005)</span>
-              <span class="fallback-filename">negro sunshine.jpeg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Glenn Ligon</span>
@@ -1442,7 +1064,6 @@
         <figure class="exhibit2-col-center">
           <div
             class="museum-unframed artwork-trigger"
-            data-asset-id="pride"
             data-lightbox-src="woke marketing example.webp"
             data-lightbox-caption="Colin Costello — “Brands must do more than a month-long marketing push for Pride” (Reel 360)"
             tabindex="0"
@@ -1451,15 +1072,8 @@
           >
             <img
               src="woke marketing example.webp"
-              data-asset-id="pride"
               alt="Corporate logos overlaid on Pride rainbow stripe"
             />
-            <div class="artwork-fallback" data-fallback-for="pride">
-              <span class="fallback-badge">Exhibit 02 // Piece 02</span>
-              <span class="fallback-title">Corporate Pride Marketing</span>
-              <span class="fallback-filename">woke marketing example.webp</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Colin Costello</span>
@@ -1472,7 +1086,6 @@
         <figure class="exhibit2-col-right">
           <div
             class="museum-unframed artwork-trigger"
-            data-asset-id="america"
             data-lightbox-src="double america.jpg"
             data-lightbox-caption="Glenn Ligon — Double America (2014), Neon and paint"
             tabindex="0"
@@ -1481,15 +1094,8 @@
           >
             <img
               src="double america.jpg"
-              data-asset-id="america"
               alt="Double America neon sculpture by Glenn Ligon, 2014"
             />
-            <div class="artwork-fallback" data-fallback-for="america">
-              <span class="fallback-badge">Exhibit 02 // Piece 03</span>
-              <span class="fallback-title">Double America (2014)</span>
-              <span class="fallback-filename">double america.jpg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Glenn Ligon</span>
@@ -1520,7 +1126,6 @@
         <figure class="exhibit3-col-left">
           <div
             class="museum-unframed artwork-trigger"
-            data-asset-id="audition"
             data-lightbox-src="blind audition.jpg"
             data-lightbox-caption="Andreas Kessler (dir.) — Blind Audition, Film still"
             tabindex="0"
@@ -1529,15 +1134,8 @@
           >
             <img
               src="blind audition.jpg"
-              data-asset-id="audition"
               alt="Violinist standing before a black blind audition screen on stage"
             />
-            <div class="artwork-fallback" data-fallback-for="audition">
-              <span class="fallback-badge">Exhibit 03 // Piece 01</span>
-              <span class="fallback-title">Blind Audition</span>
-              <span class="fallback-filename">blind audition.jpg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">Andreas Kessler (dir.)</span>
@@ -1550,7 +1148,6 @@
         <figure class="exhibit3-col-right">
           <div
             class="museum-frame-matted artwork-trigger"
-            data-asset-id="lovers"
             data-lightbox-src="the-lovers-2.jpg"
             data-lightbox-caption="René Magritte — The Lovers (1928), Oil on canvas"
             tabindex="0"
@@ -1559,15 +1156,8 @@
           >
             <img
               src="the-lovers-2.jpg"
-              data-asset-id="lovers"
               alt="The Lovers, 1928 painting by René Magritte"
             />
-            <div class="artwork-fallback" data-fallback-for="lovers">
-              <span class="fallback-badge">Exhibit 03 // Piece 02</span>
-              <span class="fallback-title">The Lovers (1928)</span>
-              <span class="fallback-filename">the-lovers-2.jpg</span>
-              <span class="fallback-action">Click to Load Image</span>
-            </div>
           </div>
           <figcaption class="museum-placard">
             <span class="placard-artist">René Magritte</span>
@@ -1612,6 +1202,8 @@
           <div
             class="coin-door-frame museum-frame-poster"
             id="employerDoor"
+            data-lightbox-src="J. Howard Miller, We Can Do It! (1943).jpg"
+            data-lightbox-caption="J. Howard Miller — We Can Do It! (1943), War Production Co-Ordinating Committee poster"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -1620,7 +1212,6 @@
             <div class="coin-door-img-wrap">
               <img
                 src="J. Howard Miller, We Can Do It! (1943).jpg"
-                data-asset-id="employer"
                 alt="J. Howard Miller, We Can Do It! (1943) Westinghouse poster"
                 class="coin-door-img"
               />
@@ -1641,7 +1232,7 @@
         <!-- CENTER COLUMN: REVEALS ONLY AFTER BOTH SIDES ARE OPENED -->
         <div class="coin-center-column">
           <div class="center-oral-placard" id="oralSloganPlacard" aria-live="polite">
-            <p class="oral-prompt-text">
+            <p class="oral-prompt-text" style="margin-bottom: 0;">
               “I’d believe the word ‘we’ if the employer showed me
               <span class="oral-blank-line" aria-label="blank line"></span>.”
             </p>
@@ -1653,6 +1244,8 @@
           <div
             class="coin-door-frame museum-frame-matted"
             id="employeeDoor"
+            data-lightbox-src="Gordon Parks, American Gothic, Washington, D.C. (1942).jpeg"
+            data-lightbox-caption="Gordon Parks — American Gothic, Washington, D.C. (1942), Archival photograph"
             role="button"
             tabindex="0"
             aria-expanded="false"
@@ -1661,7 +1254,6 @@
             <div class="coin-door-img-wrap">
               <img
                 src="Gordon Parks, American Gothic, Washington, D.C. (1942).jpeg"
-                data-asset-id="employee"
                 alt="Gordon Parks, American Gothic, Washington, D.C. (1942)"
                 class="coin-door-img"
               />
@@ -1691,66 +1283,7 @@
   </footer>
 
   <!-- ========================================================================
-       CURATOR ASSET LOADER FLOATING PILL & DRAWER (INDEXEDDB PERSISTENT)
-       ======================================================================== -->
-  <button
-    type="button"
-    class="curator-loader-pill"
-    id="openAssetDrawerBtn"
-    aria-label="Open Curator Asset Loader"
-  >
-    <span class="status-dot" id="assetStatusDot"></span>
-    <span id="assetPillText">Curator Asset Loader (0/12)</span>
-  </button>
-
-  <button
-    type="button"
-    class="presentation-restore-btn"
-    id="exitPresentationBtn"
-    title="Exit Presentation Mode"
-  >
-    Exit Presentation Mode
-  </button>
-
-  <div class="asset-drawer-backdrop" id="assetDrawerBackdrop"></div>
-
-  <aside
-    class="asset-drawer"
-    id="assetDrawer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Curator Asset Loader"
-  >
-    <div class="drawer-header">
-      <h2 class="drawer-title">Curator Asset Loader</h2>
-      <button type="button" class="drawer-close-btn" id="closeAssetDrawerBtn">Close</button>
-    </div>
-
-    <div class="drawer-controls">
-      <p class="drawer-desc">
-        Select all 12 image files at once—filenames auto-match to every wall slot and save in your browser across refreshes.
-      </p>
-
-      <label class="bulk-upload-btn">
-        + Bulk Select Image Files (Select All 12)
-        <input type="file" id="bulkFileInput" multiple accept="image/*" hidden />
-      </label>
-
-      <div class="drawer-sub-actions">
-        <button type="button" class="drawer-mini-btn" id="togglePresentationBtn">
-          Presentation Mode (Hide UI)
-        </button>
-        <button type="button" class="drawer-mini-btn" id="clearAssetsBtn">
-          Clear Saved Cache
-        </button>
-      </div>
-    </div>
-
-    <div class="drawer-slot-list" id="drawerSlotList"></div>
-  </aside>
-
-  <!-- ========================================================================
-       FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3)
+       FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3 & REVEALED FINALE)
        ======================================================================== -->
   <div
     class="lightbox-modal"
@@ -1767,423 +1300,6 @@
   </div>
 
   <script>
-    /**
-     * ==========================================================================
-     * 0. CURATOR ASSET LOADER & INDEXEDDB PERSISTENCE ENGINE
-     *    - Attempts to load relative filenames automatically when co-located.
-     *    - Intercepts missing images in sandboxed previews without broken icons.
-     *    - Allows bulk multi-file selection with fuzzy filename matching and
-     *      persists Data URLs inside IndexedDB across browser refreshes.
-     * ==========================================================================
-     */
-    const ASSET_SLOTS = [
-      {
-        id: 'cover',
-        label: 'Cover Entrance Photo',
-        filename: 'cover image.png',
-        keywords: ['cover']
-      },
-      {
-        id: 'glideshow',
-        label: 'Glideshow Hallway Backdrop',
-        filename: 'glideshow hallway.jpg',
-        keywords: ['glideshow', 'hallway']
-      },
-      {
-        id: 'biles',
-        label: 'Ex. 01 — Simone Biles (Paris 2024)',
-        filename: 'Simone Biles - Team Usa - Paris 2024.jpg',
-        keywords: ['biles', 'simone', 'paris']
-      },
-      {
-        id: 'wiley',
-        label: 'Ex. 01 — 1935 Wiley College Debate',
-        filename: '1935 willey college debate team.webp',
-        keywords: ['wiley', 'willey', 'debate', '1935']
-      },
-      {
-        id: 'aspiration',
-        label: 'Ex. 01 — Aaron Douglas, Aspiration',
-        filename: 'Aspiration, 1936, Oil Painting, Aaron Douglas.jpg',
-        keywords: ['aspiration', 'douglas', '1936']
-      },
-      {
-        id: 'sunshine',
-        label: 'Ex. 02 — Glenn Ligon, Warm Broad Glow',
-        filename: 'negro sunshine.jpeg',
-        keywords: ['sunshine', 'negro', 'glow']
-      },
-      {
-        id: 'pride',
-        label: 'Ex. 02 — Corporate Pride Marketing',
-        filename: 'woke marketing example.webp',
-        keywords: ['woke', 'marketing', 'pride', 'costello']
-      },
-      {
-        id: 'america',
-        label: 'Ex. 02 — Glenn Ligon, Double America',
-        filename: 'double america.jpg',
-        keywords: ['double', 'america']
-      },
-      {
-        id: 'audition',
-        label: 'Ex. 03 — Blind Audition Still',
-        filename: 'blind audition.jpg',
-        keywords: ['blind', 'audition', 'kessler']
-      },
-      {
-        id: 'lovers',
-        label: 'Ex. 03 — René Magritte, The Lovers',
-        filename: 'the-lovers-2.jpg',
-        keywords: ['lovers', 'magritte']
-      },
-      {
-        id: 'employer',
-        label: 'Finale — Employer (We Can Do It!)',
-        filename: 'J. Howard Miller, We Can Do It! (1943).jpg',
-        keywords: ['miller', 'we can do it', '1943', 'employer']
-      },
-      {
-        id: 'employee',
-        label: 'Finale — Employee (American Gothic)',
-        filename: 'Gordon Parks, American Gothic, Washington, D.C. (1942).jpeg',
-        keywords: ['parks', 'gothic', '1942', 'employee']
-      }
-    ];
-
-    const DB_NAME = 'SohoGalleryAssetsDB_v1';
-    const STORE_NAME = 'assets';
-    const loadedSources = {};
-
-    function openAssetDB() {
-      return new Promise((resolve, reject) => {
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-              db.createObjectStore(STORE_NAME);
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    async function saveAssetToDB(slotId, dataUrl) {
-      try {
-        const db = await openAssetDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).put(dataUrl, slotId);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch (e) {
-        // Fallback silently if IndexedDB is restricted
-      }
-    }
-
-    async function getAllAssetsFromDB() {
-      try {
-        const db = await openAssetDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const result = {};
-          const cursorReq = store.openCursor();
-          cursorReq.onsuccess = (e) => {
-            const cursor = e.target.result;
-            if (cursor) {
-              result[cursor.key] = cursor.value;
-              cursor.continue();
-            } else {
-              resolve(result);
-            }
-          };
-          cursorReq.onerror = () => resolve({});
-        });
-      } catch (e) {
-        return {};
-      }
-    }
-
-    async function clearAllAssetsFromDB() {
-      try {
-        const db = await openAssetDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          tx.objectStore(STORE_NAME).clear();
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => resolve();
-        });
-      } catch (e) {
-        // Ignore
-      }
-    }
-
-    function applyAssetSource(slotId, srcUrl) {
-      loadedSources[slotId] = srcUrl;
-
-      // Update all <img> tags bound to this slot
-      document.querySelectorAll(`img[data-asset-id="${slotId}"]`).forEach((imgEl) => {
-        imgEl.style.display = 'block';
-        imgEl.src = srcUrl;
-      });
-
-      // Hide fallback placeholder if present
-      document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fbEl) => {
-        fbEl.classList.remove('visible');
-      });
-
-      // Update lightbox trigger source if present
-      document.querySelectorAll(`.artwork-trigger[data-asset-id="${slotId}"]`).forEach((trig) => {
-        trig.setAttribute('data-lightbox-src', srcUrl);
-      });
-
-      updateAssetUI();
-    }
-
-    function markAssetMissing(slotId) {
-      delete loadedSources[slotId];
-
-      document.querySelectorAll(`img[data-asset-id="${slotId}"]`).forEach((imgEl) => {
-        // Keep cover/glideshow clean without broken icon; hide img
-        imgEl.style.display = 'none';
-      });
-
-      document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fbEl) => {
-        fbEl.classList.add('visible');
-      });
-
-      updateAssetUI();
-    }
-
-    function updateAssetUI() {
-      const count = Object.keys(loadedSources).length;
-      const pill = document.getElementById('openAssetDrawerBtn');
-      const pillText = document.getElementById('assetPillText');
-      if (pill && pillText) {
-        pillText.textContent = `Curator Asset Loader (${count}/${ASSET_SLOTS.length})`;
-        pill.classList.toggle('all-loaded', count === ASSET_SLOTS.length);
-      }
-
-      ASSET_SLOTS.forEach((slot) => {
-        const badge = document.getElementById(`slot-badge-${slot.id}`);
-        if (badge) {
-          const isReady = Boolean(loadedSources[slot.id]);
-          badge.textContent = isReady ? 'Loaded' : 'Missing';
-          badge.classList.toggle('ready', isReady);
-        }
-      });
-    }
-
-    function readFileAsDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function matchFileToSlot(fileName) {
-      const clean = fileName.toLowerCase().replace(/[^a-z0-9]/g, '');
-      // 1. Exact normalized match
-      for (const slot of ASSET_SLOTS) {
-        const targetClean = slot.filename.toLowerCase().replace(/[^a-z0-9]/g, '');
-        if (clean === targetClean) return slot.id;
-      }
-      // 2. Keyword match
-      for (const slot of ASSET_SLOTS) {
-        for (const kw of slot.keywords) {
-          const cleanKw = kw.toLowerCase().replace(/[^a-z0-9]/g, '');
-          if (clean.includes(cleanKw)) return slot.id;
-        }
-      }
-      return null;
-    }
-
-    async function handleSingleSlotUpload(slotId, file) {
-      if (!file) return;
-      const dataUrl = await readFileAsDataURL(file);
-      applyAssetSource(slotId, dataUrl);
-      await saveAssetToDB(slotId, dataUrl);
-    }
-
-    async function handleBulkFilesUpload(fileList) {
-      const files = Array.from(fileList || []);
-      for (const file of files) {
-        const matchedSlotId = matchFileToSlot(file.name);
-        if (matchedSlotId) {
-          const dataUrl = await readFileAsDataURL(file);
-          applyAssetSource(matchedSlotId, dataUrl);
-          await saveAssetToDB(matchedSlotId, dataUrl);
-        }
-      }
-    }
-
-    function buildDrawerSlotList() {
-      const listEl = document.getElementById('drawerSlotList');
-      if (!listEl) return;
-      listEl.innerHTML = '';
-
-      ASSET_SLOTS.forEach((slot) => {
-        const row = document.createElement('div');
-        row.className = 'slot-item';
-
-        const info = document.createElement('div');
-        info.className = 'slot-info';
-
-        const nameRow = document.createElement('div');
-        nameRow.className = 'slot-name';
-        nameRow.innerHTML = `<span>${slot.label}</span> <span class="slot-status-badge" id="slot-badge-${slot.id}">Checking</span>`;
-
-        const hint = document.createElement('div');
-        hint.className = 'slot-file-hint';
-        hint.textContent = slot.filename;
-
-        info.appendChild(nameRow);
-        info.appendChild(hint);
-
-        const uploadLabel = document.createElement('label');
-        uploadLabel.className = 'slot-upload-label';
-        uploadLabel.textContent = 'Select File';
-
-        const fileInput = document.createElement('input');
-        fileInput.type = 'file';
-        fileInput.accept = 'image/*';
-        fileInput.hidden = true;
-        fileInput.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) {
-            handleSingleSlotUpload(slot.id, e.target.files[0]);
-          }
-        });
-
-        uploadLabel.appendChild(fileInput);
-        row.appendChild(info);
-        row.appendChild(uploadLabel);
-        listEl.appendChild(row);
-      });
-    }
-
-    async function initAssetSystem() {
-      buildDrawerSlotList();
-
-      // Wire up error/load listeners for relative disk paths
-      document.querySelectorAll('img[data-asset-id]').forEach((imgEl) => {
-        const slotId = imgEl.getAttribute('data-asset-id');
-        imgEl.addEventListener('load', () => {
-          if (imgEl.naturalWidth > 0) {
-            loadedSources[slotId] = imgEl.src;
-            document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fb) => {
-              fb.classList.remove('visible');
-            });
-            updateAssetUI();
-          }
-        });
-        imgEl.addEventListener('error', () => {
-          if (!loadedSources[slotId]) {
-            markAssetMissing(slotId);
-          }
-        });
-      });
-
-      // Clicking any placeholder canvas opens single-file picker for that slot
-      document.querySelectorAll('[data-fallback-for]').forEach((fbEl) => {
-        const slotId = fbEl.getAttribute('data-fallback-for');
-        fbEl.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const tempInput = document.createElement('input');
-          tempInput.type = 'file';
-          tempInput.accept = 'image/*';
-          tempInput.onchange = (ev) => {
-            if (ev.target.files && ev.target.files[0]) {
-              handleSingleSlotUpload(slotId, ev.target.files[0]);
-            }
-          };
-          tempInput.click();
-        });
-      });
-
-      // Hydrate from IndexedDB if user previously loaded images
-      const savedAssets = await getAllAssetsFromDB();
-      Object.entries(savedAssets).forEach(([slotId, dataUrl]) => {
-        if (dataUrl) {
-          applyAssetSource(slotId, dataUrl);
-        }
-      });
-
-      // Check already-complete images on initial load
-      document.querySelectorAll('img[data-asset-id]').forEach((imgEl) => {
-        const slotId = imgEl.getAttribute('data-asset-id');
-        if (imgEl.complete) {
-          if (imgEl.naturalWidth > 0) {
-            loadedSources[slotId] = imgEl.src;
-          } else if (!loadedSources[slotId]) {
-            markAssetMissing(slotId);
-          }
-        }
-      });
-
-      updateAssetUI();
-    }
-
-    // Drawer & Presentation Mode Controls
-    const assetDrawer = document.getElementById('assetDrawer');
-    const assetDrawerBackdrop = document.getElementById('assetDrawerBackdrop');
-    const openAssetDrawerBtn = document.getElementById('openAssetDrawerBtn');
-    const closeAssetDrawerBtn = document.getElementById('closeAssetDrawerBtn');
-    const bulkFileInput = document.getElementById('bulkFileInput');
-    const clearAssetsBtn = document.getElementById('clearAssetsBtn');
-    const togglePresentationBtn = document.getElementById('togglePresentationBtn');
-    const exitPresentationBtn = document.getElementById('exitPresentationBtn');
-
-    function openDrawer() {
-      assetDrawer.classList.add('open');
-      assetDrawerBackdrop.classList.add('open');
-    }
-
-    function closeDrawer() {
-      assetDrawer.classList.remove('open');
-      assetDrawerBackdrop.classList.remove('open');
-    }
-
-    openAssetDrawerBtn.addEventListener('click', openDrawer);
-    closeAssetDrawerBtn.addEventListener('click', closeDrawer);
-    assetDrawerBackdrop.addEventListener('click', closeDrawer);
-
-    bulkFileInput.addEventListener('change', (e) => {
-      handleBulkFilesUpload(e.target.files);
-      e.target.value = '';
-    });
-
-    clearAssetsBtn.addEventListener('click', async () => {
-      await clearAllAssetsFromDB();
-      ASSET_SLOTS.forEach((slot) => {
-        delete loadedSources[slot.id];
-        document.querySelectorAll(`img[data-asset-id="${slot.id}"]`).forEach((imgEl) => {
-          imgEl.style.display = 'block';
-          imgEl.src = slot.filename;
-        });
-      });
-      updateAssetUI();
-    });
-
-    togglePresentationBtn.addEventListener('click', () => {
-      closeDrawer();
-      document.body.classList.add('presentation-mode');
-    });
-
-    exitPresentationBtn.addEventListener('click', () => {
-      document.body.classList.remove('presentation-mode');
-    });
-
-    initAssetSystem();
-
     /**
      * ==========================================================================
      * 1. ISOLATED GLIDESHOW SCROLL ENGINE (CURATOR'S STATEMENT ONLY)
@@ -2277,10 +1393,12 @@
       employerDoor.classList.toggle('revealed', doorState.employer);
       employerColumn.classList.toggle('is-open', doorState.employer);
       employerDoor.setAttribute('aria-expanded', String(doorState.employer));
+      employerDoor.style.cursor = doorState.employer ? 'zoom-in' : 'pointer';
 
       employeeDoor.classList.toggle('revealed', doorState.employee);
       employeeColumn.classList.toggle('is-open', doorState.employee);
       employeeDoor.setAttribute('aria-expanded', String(doorState.employee));
+      employeeDoor.style.cursor = doorState.employee ? 'zoom-in' : 'pointer';
 
       // Show reset button once at least one door is opened
       const anyOpened = doorState.employer || doorState.employee;
@@ -2291,42 +1409,28 @@
       oralSloganPlacard.classList.toggle('unlocked', bothOpened);
     }
 
-    function toggleDoor(side) {
-      if (doorState[side]) {
-        // Once revealed, clicking the artwork opens it full-size in the lightbox
-        const doorEl = side === 'employer' ? employerDoor : employeeDoor;
-        const imgEl = doorEl.querySelector('img[data-asset-id]');
-        const assetId = imgEl ? imgEl.getAttribute('data-asset-id') : null;
-        const liveSrc =
-          (imgEl && imgEl.currentSrc) ||
-          (imgEl && imgEl.getAttribute('src')) ||
-          (assetId && loadedSources[assetId]);
-        const caption =
-          side === 'employer'
-            ? 'J. Howard Miller — We Can Do It! (1943), War Production Co-Ordinating Committee poster'
-            : 'Gordon Parks — American Gothic, Washington, D.C. (1942), Archival photograph';
-        if (liveSrc) {
-          openLightbox(liveSrc, caption);
-        }
-        return;
+    function handleDoorActivate(side, doorEl) {
+      if (!doorState[side]) {
+        doorState[side] = true;
+        syncCoinStage();
+      } else {
+        openLightboxFromElement(doorEl);
       }
-      doorState[side] = true;
-      syncCoinStage();
     }
 
-    employerDoor.addEventListener('click', () => toggleDoor('employer'));
+    employerDoor.addEventListener('click', () => handleDoorActivate('employer', employerDoor));
     employerDoor.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleDoor('employer');
+        handleDoorActivate('employer', employerDoor);
       }
     });
 
-    employeeDoor.addEventListener('click', () => toggleDoor('employee'));
+    employeeDoor.addEventListener('click', () => handleDoorActivate('employee', employeeDoor));
     employeeDoor.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        toggleDoor('employee');
+        handleDoorActivate('employee', employeeDoor);
       }
     });
 
@@ -2347,13 +1451,17 @@
     const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
     const artworkTriggers = document.querySelectorAll('.artwork-trigger');
 
-    function openLightbox(src, caption) {
-      if (!src) return;
-      lightboxImg.style.display = 'block';
-      lightboxImg.onerror = () => {
-        lightboxImg.style.display = 'none';
-      };
-      lightboxImg.src = src;
+    function openLightboxFromElement(triggerEl) {
+      const innerImg = triggerEl.querySelector('img');
+      const liveSrc =
+        (innerImg && (innerImg.currentSrc || innerImg.getAttribute('src'))) ||
+        triggerEl.getAttribute('data-lightbox-src') ||
+        '';
+      const caption = triggerEl.getAttribute('data-lightbox-caption') || '';
+
+      if (!liveSrc) return;
+
+      lightboxImg.src = liveSrc;
       lightboxImg.alt = caption;
       lightboxCaption.textContent = caption;
       lightboxModal.classList.add('open');
@@ -2366,28 +1474,11 @@
     }
 
     artworkTriggers.forEach((trigger) => {
-      const handleInspect = () => {
-        const assetId = trigger.getAttribute('data-asset-id');
-        const innerImg = trigger.querySelector('img[data-asset-id]');
-        const caption = trigger.getAttribute('data-lightbox-caption');
-
-        // Always resolve the freshest hydrated Data URL or active image src
-        const liveSrc =
-          (assetId && loadedSources[assetId]) ||
-          (innerImg && innerImg.currentSrc) ||
-          (innerImg && innerImg.getAttribute('src')) ||
-          trigger.getAttribute('data-lightbox-src');
-
-        if (liveSrc) {
-          openLightbox(liveSrc, caption);
-        }
-      };
-
-      trigger.addEventListener('click', handleInspect);
+      trigger.addEventListener('click', () => openLightboxFromElement(trigger));
       trigger.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          handleInspect();
+          openLightboxFromElement(trigger);
         }
       });
     });
