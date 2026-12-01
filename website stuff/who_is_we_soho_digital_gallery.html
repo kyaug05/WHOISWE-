@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHO IS “WE”? — Digital Exhibition Curated by Kyan Auguste</title>
+
+  <!-- Google Fonts: Lato (Titles/Headings) & Space Mono (Body/Placards) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. SOHO WHITE-CUBE DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-stone: #f7f7f5;
+      --ink-black: #111111;
+      --ink-charcoal: #262626;
+      --ink-muted: #555555;
+      --hairline: #e2e2df;
+      --hairline-dark: #111111;
+      --font-title: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Space Mono', monospace;
+      --stage-max-w: 1366px;
+      --stage-min-h: 768px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       2. DISCREET FLOATING GALLERY ROOM NAVIGATOR
+       ========================================================================== */
+    .gallery-nav {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
+      padding: 6px 10px;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-nav a {
+      font-family: var(--font-title);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-muted);
+      padding: 5px 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .gallery-nav a:hover,
+    .gallery-nav a.active {
+      color: var(--ink-black);
+      background-color: var(--bg-stone);
+    }
+
+    /* ==========================================================================
+       3. SECTION 1: OPENING COVER (100vh, min-height 768px, 1366x768 proportions)
+       ========================================================================== */
+    .cover-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: var(--stage-min-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: #ececec;
+    }
+
+    .cover-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 1;
+    }
+
+    /* Subtle architectural light scrim so dark Lato typography reads effortlessly */
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 50% 44%,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.38) 55%,
+        rgba(255, 255, 255, 0.18) 100%
+      );
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 32px;
+      transform: translateY(-4vh);
+      max-width: 960px;
+      animation: coverFadeIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .cover-title {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: clamp(2.8rem, 5.6vw, 4.75rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-title);
+      font-weight: 300;
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      letter-spacing: 0.06em;
+      color: var(--ink-charcoal);
+      line-height: 1.5;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-family: var(--font-title);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      text-decoration: none;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(17, 17, 17, 0.14);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .scroll-cue:hover {
+      background: rgba(255, 255, 255, 0.98);
+      transform: translateX(-50%) translateY(2px);
+    }
+
+    @keyframes coverFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-1.5vh);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(-4vh);
+      }
+    }
+
+    /* ==========================================================================
+       4. SECTION 2: CURATOR CREDIT BAND
+       ========================================================================== */
+    .curator-band {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      background-color: var(--bg-white);
+      padding: 46px 24px;
+      text-align: center;
+      border-top: 1px solid var(--hairline);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .curator-credit-text {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       5. SECTION 3: ISOLATED GLIDESHOW SECTION (CURATOR'S STATEMENT ONLY)
+       ========================================================================== */
+    .glideshow-track {
+      position: relative;
+      width: 100%;
+      height: 220vh;
+      background-color: #ececec;
+    }
+
+    .glideshow-stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      min-height: var(--stage-min-h);
+      overflow: hidden;
+      background-color: #e6e6e6;
+    }
+
+    .glideshow-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform-origin: center center;
+      will-change: transform;
+      z-index: 1;
+    }
+
+    /* Sharp-edged translucent white floating card (Adobe Express Glideshow style) */
+    .curator-card {
+      position: absolute;
+      left: 6vw;
+      top: 50%;
+      width: calc(100% - 12vw);
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 40px 42px;
+      border-radius: 0px;
+      border: 1px solid rgba(17, 17, 17, 0.12);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.08);
+      z-index: 3;
+      will-change: transform, opacity;
+      transform: translate3d(0, 60vh, 0);
+    }
+
+    .curator-card-heading {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      margin-bottom: 16px;
+    }
+
+    .curator-card-body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--ink-charcoal);
+    }
+
+    .curator-card-body em {
+      font-style: italic;
+      color: var(--ink-black);
+    }
+
+    /* ==========================================================================
+       6. MAIN EXHIBITION ROOMS (1366 x 768 PROPORTIONAL WHITE-CUBE GALLERIES)
+       ========================================================================== */
+    .gallery-wrapper {
+      position: relative;
+      z-index: 10;
+      background-color: var(--bg-white);
+      box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.05);
+    }
+
+    .exhibit-room {
+      width: 100%;
+      max-width: var(--stage-max-w);
+      min-height: var(--stage-min-h);
+      margin: 0 auto;
+      padding: 72px 56px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--bg-white);
+    }
+
+    .exhibit-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 14px;
+      margin-bottom: 36px;
+    }
+
+    .exhibit-tag {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+
+    .exhibit-wing-index {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Museum Wall Placard (Authentic Soho Gallery Metadata Label) */
+    .museum-placard {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: var(--bg-stone);
+      border-left: 2px solid var(--ink-black);
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      line-height: 1.55;
+      color: var(--ink-charcoal);
+      text-align: left;
+      width: 100%;
+    }
+
+    .museum-placard .placard-artist {
+      font-weight: 700;
+      color: var(--ink-black);
+      display: block;
+    }
+
+    .museum-placard .placard-title {
+      font-style: italic;
+      color: var(--ink-black);
+    }
+
+    .museum-placard .placard-meta {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 0.7rem;
+      margin-top: 2px;
+    }
+
+    /* Museum Framing Styles */
+    .artwork-trigger {
+      cursor: zoom-in;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .artwork-trigger:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Framed Artworks (Thin Matte-Black Museum Frame + Crisp White Mat) */
+    .museum-frame-matted {
+      background-color: #ffffff;
+      padding: 16px;
+      border: 4px solid #141414;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .museum-frame-matted img {
+      width: 100%;
+      height: auto;
+      border: 1px solid #e6e6e6;
+    }
+
+    /* Sleek Tight Black Poster Frame (No Mat) */
+    .museum-frame-poster {
+      background-color: #141414;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.11);
+    }
+
+    /* Unframed Edge-to-Edge Installation */
+    .museum-unframed {
+      background-color: var(--bg-white);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Exhibit Curatorial Wall Statement at Base of Room */
+    .wall-statement-bar {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .wall-statement-quote {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--ink-black);
+      max-width: 780px;
+      line-height: 1.65;
+    }
+
+    /* --------------------------------------------------------------------------
+       EXHIBIT 1: MERIT IS THE KEY (3-Column Staggered Gallery Hang)
+       -------------------------------------------------------------------------- */
+    .exhibit1-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .exhibit1-col-left {
+      margin-top: 12px;
+    }
+
+    .exhibit1-col-center {
+      margin-top: 0px;
+    }
+
+    .exhibit1-col-right {
+      margin-top: 24px;
+    }
+
+    .exhibit1-grid img {
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .exhibit1-col-center img {
+      max-height: 330px;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    /* --------------------------------------------------------------------------
+       EXHIBIT 2: THE INVISIBLE WALL (3-Column Staggered Unframed Installation)
+       -------------------------------------------------------------------------- */
+    .exhibit2-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.85fr 1.05fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .exhibit2-col-left {
+      align-self: start;
+    }
+
+    .exhibit2-col-center {
+      align-self: center;
+      margin-top: 18px;
+    }
+
+    .exhibit2-col-right {
+      align-self: end;
+      margin-top: 36px;
+    }
+
+    .exhibit2-col-left img,
+    .exhibit2-col-right img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .exhibit2-col-center img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      background: #f5c518;
+    }
+
+    /* --------------------------------------------------------------------------
+       EXHIBIT 3: A BLIND AUDITION (Asymmetric 2-Piece Installation)
+       -------------------------------------------------------------------------- */
+    .exhibit3-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 52px;
+      align-items: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .exhibit3-col-left img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+    }
+
+    .exhibit3-col-right img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+    }
+
+    /* ==========================================================================
+       7. SECTION 5: INTERACTIVE FINALE — 2 SIDES OF A COIN (1366 x 768 STAGE)
+       ========================================================================== */
+    .finale-room {
+      width: 100%;
+      max-width: var(--stage-max-w);
+      min-height: var(--stage-min-h);
+      margin: 0 auto;
+      padding: 68px 56px 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-white);
+    }
+
+    .finale-top-question-wrap {
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto 38px;
+    }
+
+    .finale-central-question {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 2.05vw, 1.72rem);
+      line-height: 1.38;
+      color: var(--ink-black);
+      letter-spacing: 0.01em;
+    }
+
+    .finale-reset-row {
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    .reset-doors-btn {
+      font-family: var(--font-title);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 4px 12px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .reset-doors-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reset-doors-btn:hover {
+      color: var(--ink-black);
+      border-color: var(--ink-black);
+    }
+
+    /* Three-Column Interactive Coin Stage */
+    .coin-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 1fr;
+      gap: 36px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .coin-side-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Interactive Door Frame */
+    .coin-door-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .coin-door-frame:hover {
+      transform: translateY(-2px);
+    }
+
+    .coin-door-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      background-color: #1a1a1a;
+    }
+
+    .coin-door-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(18px) brightness(0.9);
+      transform: scale(1.08);
+      transition: filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .coin-door-frame.revealed .coin-door-img {
+      filter: blur(0px) brightness(1);
+      transform: scale(1);
+    }
+
+    /* Centered Interactive Overlay Label ('employer' / 'employee') */
+    .coin-door-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(17, 17, 17, 0.24);
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .coin-door-frame.revealed .coin-door-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .coin-door-label {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: 1.75rem;
+      letter-spacing: 0.12em;
+      text-transform: lowercase;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+      margin-bottom: 8px;
+    }
+
+    .coin-door-cue {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: rgba(17, 17, 17, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 5px 12px;
+    }
+
+    /* Museum Placard Beneath Each Finale Door (Reveals when door opens) */
+    .finale-placard {
+      max-width: 340px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+      pointer-events: none;
+    }
+
+    .coin-side-column.is-open .finale-placard {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Center Oral Discussion Placard (Reveals ONLY after BOTH sides are opened) */
+    .center-oral-placard {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.8s ease;
+      background-color: var(--bg-white);
+      border: 2px solid var(--ink-black);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+    }
+
+    .center-oral-placard.unlocked {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .oral-prompt-text {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--ink-black);
+      margin-bottom: 0;
+    }
+
+    .oral-blank-line {
+      display: inline-block;
+      min-width: 210px;
+      border-bottom: 2px solid var(--ink-black);
+      height: 1.1em;
+      vertical-align: baseline;
+    }
+
+    /* ==========================================================================
+       8. GALLERY COLOPHON FOOTER
+       ========================================================================== */
+    .gallery-colophon {
+      width: 100%;
+      padding: 34px 24px;
+      border-top: 1px solid var(--hairline);
+      background-color: var(--bg-stone);
+      text-align: center;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       9. GRACEFUL CANVAS FALLBACK & CURATOR ASSET LOADER DRAWER
+       ========================================================================== */
+    .artwork-fallback {
+      display: none;
+      width: 100%;
+      min-height: 240px;
+      padding: 28px 20px;
+      background-color: var(--bg-stone);
+      border: 1px dashed #bdbdb8;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .artwork-fallback:hover {
+      background-color: #f0f0ec;
+      border-color: var(--ink-black);
+    }
+
+    .artwork-fallback.visible {
+      display: flex;
+    }
+
+    .fallback-badge {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .fallback-title {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink-black);
+      margin-bottom: 6px;
+    }
+
+    .fallback-filename {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      word-break: break-word;
+      margin-bottom: 12px;
+    }
+
+    .fallback-action {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      border: 1px solid var(--ink-black);
+      padding: 5px 10px;
+      background: var(--bg-white);
+    }
+
+    /* Floating Curator Asset Loader Pill (Bottom-Right) */
+    .curator-loader-pill {
+      position: fixed;
+      bottom: 22px;
+      right: 24px;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      border: 1px solid var(--ink-black);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s ease, opacity 0.25s ease, background-color 0.2s ease;
+    }
+
+    .curator-loader-pill:hover {
+      transform: translateY(-2px);
+      background-color: #262626;
+    }
+
+    .curator-loader-pill .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #f59e0b;
+    }
+
+    .curator-loader-pill.all-loaded .status-dot {
+      background-color: #22c55e;
+    }
+
+    body.presentation-mode .curator-loader-pill,
+    body.presentation-mode .gallery-nav {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Presentation Mode Exit Hot-Zone in bottom-right corner */
+    .presentation-restore-btn {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      z-index: 119;
+      opacity: 0;
+      pointer-events: none;
+      font-family: var(--font-title);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-black);
+      border: 1px solid var(--hairline);
+      padding: 4px 8px;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    body.presentation-mode .presentation-restore-btn {
+      pointer-events: auto;
+    }
+
+    body.presentation-mode .presentation-restore-btn:hover {
+      opacity: 1;
+    }
+
+    /* Asset Loader Drawer Overlay */
+    .asset-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: rgba(17, 17, 17, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .asset-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .asset-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 190;
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bg-white);
+      border-left: 1px solid var(--hairline);
+      box-shadow: -16px 0 44px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .asset-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 24px 26px 18px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-title);
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .drawer-close-btn {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .drawer-controls {
+      padding: 18px 26px;
+      background-color: var(--bg-stone);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-desc {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--ink-charcoal);
+      line-height: 1.55;
+    }
+
+    .bulk-upload-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+
+    .bulk-upload-btn:hover {
+      background-color: #2b2b2b;
+    }
+
+    .drawer-sub-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-mini-btn {
+      flex: 1;
+      padding: 8px 10px;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .drawer-mini-btn:hover {
+      border-color: var(--ink-black);
+    }
+
+    .drawer-slot-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-white);
+    }
+
+    .slot-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .slot-name {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--ink-black);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slot-status-badge {
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .slot-status-badge.ready {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .slot-file-hint {
+      font-family: var(--font-body);
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .slot-upload-label {
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border: 1px solid var(--ink-black);
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .slot-upload-label:hover {
+      background-color: var(--ink-black);
+      color: var(--bg-white);
+    }
+
+    /* ==========================================================================
+       10. FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3)
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 32px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      cursor: zoom-out;
+    }
+
+    .lightbox-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+      background: var(--bg-white);
+      border: 1px solid var(--ink-black);
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 86vw;
+      max-height: 70vh;
+      object-fit: contain;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--hairline);
+      background: #ffffff;
+    }
+
+    .lightbox-caption {
+      margin-top: 20px;
+      max-width: 640px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--ink-charcoal);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE ADAPTATIONS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .exhibit-room,
+      .finale-room {
+        padding: 56px 28px 64px;
+        min-height: auto;
+      }
+
+      .exhibit1-grid,
+      .exhibit2-grid,
+      .exhibit3-grid,
+      .coin-stage-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .exhibit1-col-left,
+      .exhibit1-col-center,
+      .exhibit1-col-right,
+      .exhibit2-col-left,
+      .exhibit2-col-center,
+      .exhibit2-col-right {
+        margin-top: 0;
+        align-self: stretch;
+      }
+
+      .coin-door-frame,
+      .finale-placard {
+        max-width: 420px;
+      }
+
+      .gallery-nav {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cover-section,
+      .glideshow-stage {
+        min-height: 100vh;
+      }
+
+      .curator-card {
+        left: 5vw;
+        width: 90vw;
+        padding: 28px 24px;
+      }
+
+      .coin-door-img-wrap {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       DISCREET TOP-RIGHT FLOATING ROOM NAVIGATOR
+       ======================================================================== -->
+  <nav class="gallery-nav" aria-label="Exhibition Room Navigation">
+    <a href="#entrance">Cover</a>
+    <a href="#glideshowTrack">Statement</a>
+    <a href="#exhibit-1">Exhibit 01</a>
+    <a href="#exhibit-2">Exhibit 02</a>
+    <a href="#exhibit-3">Exhibit 03</a>
+    <a href="#finale">Finale</a>
+  </nav>
+
+  <!-- ========================================================================
+       1. OPENING COVER (100vh, min-height 768px, 1366x768 proportions)
+       ======================================================================== -->
+  <header class="cover-section" id="entrance">
+    <img
+      src="cover image.png"
+      data-asset-id="cover"
+      alt="Minimalist white concrete museum entrance corridor"
+      class="cover-bg-img"
+    />
+    <div class="cover-scrim" aria-hidden="true"></div>
+
+    <div class="cover-content">
+      <h1 class="cover-title">WHO IS “WE”?</h1>
+      <p class="cover-subtitle">Merit, Optics, Promise of Inclusion</p>
+    </div>
+
+    <a href="#curator-credit" class="scroll-cue">
+      Scroll to Enter Exhibition ↓
+    </a>
+  </header>
+
+  <!-- ========================================================================
+       2. CURATOR CREDIT BAND
+       ======================================================================== -->
+  <section class="curator-band" id="curator-credit">
+    <p class="curator-credit-text">Curated by Kyan Auguste</p>
+  </section>
+
+  <!-- ========================================================================
+       3. ISOLATED GLIDESHOW SECTION (CURATOR'S STATEMENT ONLY)
+       ======================================================================== -->
+  <section class="glideshow-track" id="glideshowTrack" aria-label="Curator's Statement Glideshow">
+    <div class="glideshow-stage" id="glideshowStage">
+      <img
+        src="glideshow hallway.jpg"
+        data-asset-id="glideshow"
+        alt="Sunlit modern white-cube art gallery hallway"
+        class="glideshow-bg-img"
+        id="glideshowBgImg"
+      />
+
+      <article class="curator-card" id="curatorCard">
+        <h2 class="curator-card-heading">CURATOR'S STATEMENT</h2>
+        <p class="curator-card-body">
+          The debate over DEI has long been polarizing, often ignoring the intricacies of intention versus action. This collection aims to explore those intricacies and shed light on a central question: <em>Does diversity, equity, and inclusion (DEI) ensure a culture of inclusion, understanding, and acceptance for all?</em>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. MAIN EXHIBITION WINGS (1366x768 WHITE-CUBE GALLERY ROOMS)
+       ======================================================================== -->
+  <main class="gallery-wrapper">
+
+    <!-- ----------------------------------------------------------------------
+         EXHIBIT 01: MERIT IS THE KEY
+         ---------------------------------------------------------------------- -->
+    <section class="exhibit-room" id="exhibit-1" aria-labelledby="exhibit-1-title">
+      <header class="exhibit-header">
+        <h2 class="exhibit-tag" id="exhibit-1-title">EXHIBIT 01 // MERIT IS THE KEY</h2>
+        <span class="exhibit-wing-index">WING I OF III</span>
+      </header>
+
+      <div class="exhibit1-grid">
+        <!-- Left Artwork: Simone Biles -->
+        <figure class="exhibit1-col-left">
+          <div
+            class="museum-frame-matted artwork-trigger"
+            data-asset-id="biles"
+            data-lightbox-src="Simone Biles - Team Usa - Paris 2024.jpg"
+            data-lightbox-caption="Jordi Ferrándiz — Team USA Paris (2024), Digital Illustration"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Team USA Paris artwork"
+          >
+            <img
+              src="Simone Biles - Team Usa - Paris 2024.jpg"
+              data-asset-id="biles"
+              alt="Simone Biles holding Olympic gold medal, Team USA Paris 2024"
+            />
+            <div class="artwork-fallback" data-fallback-for="biles">
+              <span class="fallback-badge">Exhibit 01 // Piece 01</span>
+              <span class="fallback-title">Team USA Paris (2024)</span>
+              <span class="fallback-filename">Simone Biles - Team Usa - Paris 2024.jpg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Jordi Ferrándiz</span>
+            <span class="placard-title">Team USA Paris</span>, 2024
+            <span class="placard-meta">Digital Illustration</span>
+          </figcaption>
+        </figure>
+
+        <!-- Center Archival Document: 1935 Wiley College Debate Team -->
+        <figure class="exhibit1-col-center">
+          <div
+            class="museum-frame-matted artwork-trigger"
+            data-asset-id="wiley"
+            data-lightbox-src="1935 willey college debate team.webp"
+            data-lightbox-caption="Wiley College Debate Team (&quot;The Varsity&quot;) — Hobart Jarrett, Henry Heights, J. Leonard Farmer Jr. (1935), Archival Photograph"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect 1935 Wiley College Debate Team photograph"
+          >
+            <img
+              src="1935 willey college debate team.webp"
+              data-asset-id="wiley"
+              alt="The Varsity: 1935 Wiley College Debate Team — Hobart Jarrett, Henry Heights, J. Leonard Farmer Jr."
+            />
+            <div class="artwork-fallback" data-fallback-for="wiley">
+              <span class="fallback-badge">Exhibit 01 // Piece 02</span>
+              <span class="fallback-title">1935 Wiley College Debate Team</span>
+              <span class="fallback-filename">1935 willey college debate team.webp</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Wiley College Debate Team ("The Varsity")</span>
+            <span class="placard-title">Hobart Jarrett, Henry Heights, J. Leonard Farmer Jr.</span>, 1935
+            <span class="placard-meta">Archival Photograph</span>
+          </figcaption>
+        </figure>
+
+        <!-- Right Painting: Aaron Douglas, Aspiration -->
+        <figure class="exhibit1-col-right">
+          <div
+            class="museum-frame-matted artwork-trigger"
+            data-asset-id="aspiration"
+            data-lightbox-src="Aspiration, 1936, Oil Painting, Aaron Douglas.jpg"
+            data-lightbox-caption="Aaron Douglas — Aspiration (1936), Oil on canvas"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Aspiration by Aaron Douglas"
+          >
+            <img
+              src="Aspiration, 1936, Oil Painting, Aaron Douglas.jpg"
+              data-asset-id="aspiration"
+              alt="Aspiration, 1936 oil painting by Aaron Douglas"
+            />
+            <div class="artwork-fallback" data-fallback-for="aspiration">
+              <span class="fallback-badge">Exhibit 01 // Piece 03</span>
+              <span class="fallback-title">Aspiration (1936)</span>
+              <span class="fallback-filename">Aspiration, 1936, Oil Painting, Aaron Douglas.jpg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Aaron Douglas</span>
+            <span class="placard-title">Aspiration</span>, 1936
+            <span class="placard-meta">Oil on canvas</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wall-statement-bar">
+        <p class="wall-statement-quote">
+          “Success guaranteed by preparation. Aspiration shows the path: the few forge a path for the many.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         EXHIBIT 02: THE INVISIBLE WALL
+         ---------------------------------------------------------------------- -->
+    <section class="exhibit-room" id="exhibit-2" aria-labelledby="exhibit-2-title">
+      <header class="exhibit-header">
+        <h2 class="exhibit-tag" id="exhibit-2-title">EXHIBIT 02 // THE INVISIBLE WALL</h2>
+        <span class="exhibit-wing-index">WING II OF III</span>
+      </header>
+
+      <div class="exhibit2-grid">
+        <!-- Left Artwork: Glenn Ligon, Warm Broad Glow -->
+        <figure class="exhibit2-col-left">
+          <div
+            class="museum-unframed artwork-trigger"
+            data-asset-id="sunshine"
+            data-lightbox-src="negro sunshine.jpeg"
+            data-lightbox-caption="Glenn Ligon — Warm Broad Glow (2005), Neon and paint"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Warm Broad Glow by Glenn Ligon"
+          >
+            <img
+              src="negro sunshine.jpeg"
+              data-asset-id="sunshine"
+              alt="Warm Broad Glow neon installation by Glenn Ligon, 2005"
+            />
+            <div class="artwork-fallback" data-fallback-for="sunshine">
+              <span class="fallback-badge">Exhibit 02 // Piece 01</span>
+              <span class="fallback-title">Warm Broad Glow (2005)</span>
+              <span class="fallback-filename">negro sunshine.jpeg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Glenn Ligon</span>
+            <span class="placard-title">Warm Broad Glow</span>, 2005
+            <span class="placard-meta">Neon and paint</span>
+          </figcaption>
+        </figure>
+
+        <!-- Center Graphic: Colin Costello, Corporate Pride Marketing -->
+        <figure class="exhibit2-col-center">
+          <div
+            class="museum-unframed artwork-trigger"
+            data-asset-id="pride"
+            data-lightbox-src="woke marketing example.webp"
+            data-lightbox-caption="Colin Costello — “Brands must do more than a month-long marketing push for Pride” (Reel 360)"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect corporate Pride marketing editorial graphic"
+          >
+            <img
+              src="woke marketing example.webp"
+              data-asset-id="pride"
+              alt="Corporate logos overlaid on Pride rainbow stripe"
+            />
+            <div class="artwork-fallback" data-fallback-for="pride">
+              <span class="fallback-badge">Exhibit 02 // Piece 02</span>
+              <span class="fallback-title">Corporate Pride Marketing</span>
+              <span class="fallback-filename">woke marketing example.webp</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Colin Costello</span>
+            <span class="placard-title">“Brands must do more than a month-long marketing push for Pride”</span>
+            <span class="placard-meta">Reel 360 · Digital editorial graphic</span>
+          </figcaption>
+        </figure>
+
+        <!-- Right Artwork: Glenn Ligon, Double America -->
+        <figure class="exhibit2-col-right">
+          <div
+            class="museum-unframed artwork-trigger"
+            data-asset-id="america"
+            data-lightbox-src="double america.jpg"
+            data-lightbox-caption="Glenn Ligon — Double America (2014), Neon and paint"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Double America by Glenn Ligon"
+          >
+            <img
+              src="double america.jpg"
+              data-asset-id="america"
+              alt="Double America neon sculpture by Glenn Ligon, 2014"
+            />
+            <div class="artwork-fallback" data-fallback-for="america">
+              <span class="fallback-badge">Exhibit 02 // Piece 03</span>
+              <span class="fallback-title">Double America (2014)</span>
+              <span class="fallback-filename">double america.jpg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Glenn Ligon</span>
+            <span class="placard-title">Double America</span>, 2014
+            <span class="placard-meta">Neon and paint</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wall-statement-bar">
+        <p class="wall-statement-quote">
+          “Lights and colors fill the room, but what do you truly find inside?”
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         EXHIBIT 03: A BLIND AUDITION
+         ---------------------------------------------------------------------- -->
+    <section class="exhibit-room" id="exhibit-3" aria-labelledby="exhibit-3-title">
+      <header class="exhibit-header">
+        <h2 class="exhibit-tag" id="exhibit-3-title">EXHIBIT 03 // A BLIND AUDITION</h2>
+        <span class="exhibit-wing-index">WING III OF III</span>
+      </header>
+
+      <div class="exhibit3-grid">
+        <!-- Left Piece: Blind Audition Film Still (Unframed) -->
+        <figure class="exhibit3-col-left">
+          <div
+            class="museum-unframed artwork-trigger"
+            data-asset-id="audition"
+            data-lightbox-src="blind audition.jpg"
+            data-lightbox-caption="Andreas Kessler (dir.) — Blind Audition, Film still"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Blind Audition film still"
+          >
+            <img
+              src="blind audition.jpg"
+              data-asset-id="audition"
+              alt="Violinist standing before a black blind audition screen on stage"
+            />
+            <div class="artwork-fallback" data-fallback-for="audition">
+              <span class="fallback-badge">Exhibit 03 // Piece 01</span>
+              <span class="fallback-title">Blind Audition</span>
+              <span class="fallback-filename">blind audition.jpg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">Andreas Kessler (dir.)</span>
+            <span class="placard-title">Blind Audition</span>
+            <span class="placard-meta">Film still</span>
+          </figcaption>
+        </figure>
+
+        <!-- Right Piece: René Magritte, The Lovers (Framed) -->
+        <figure class="exhibit3-col-right">
+          <div
+            class="museum-frame-matted artwork-trigger"
+            data-asset-id="lovers"
+            data-lightbox-src="the-lovers-2.jpg"
+            data-lightbox-caption="René Magritte — The Lovers (1928), Oil on canvas"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect The Lovers by René Magritte"
+          >
+            <img
+              src="the-lovers-2.jpg"
+              data-asset-id="lovers"
+              alt="The Lovers, 1928 painting by René Magritte"
+            />
+            <div class="artwork-fallback" data-fallback-for="lovers">
+              <span class="fallback-badge">Exhibit 03 // Piece 02</span>
+              <span class="fallback-title">The Lovers (1928)</span>
+              <span class="fallback-filename">the-lovers-2.jpg</span>
+              <span class="fallback-action">Click to Load Image</span>
+            </div>
+          </div>
+          <figcaption class="museum-placard">
+            <span class="placard-artist">René Magritte</span>
+            <span class="placard-title">The Lovers</span>, 1928
+            <span class="placard-meta">Oil on canvas</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wall-statement-bar">
+        <p class="wall-statement-quote">
+          “Skill shines brightest when the lights go out.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         5. INTERACTIVE FINALE: 2 SIDES OF A COIN (1366 x 768 CENTERPIECE STAGE)
+         ---------------------------------------------------------------------- -->
+    <section class="finale-room" id="finale" aria-labelledby="finale-title">
+      <div>
+        <header class="exhibit-header">
+          <h2 class="exhibit-tag" id="finale-title">2 SIDES OF A COIN</h2>
+          <span class="exhibit-wing-index">INTERACTIVE RECORD</span>
+        </header>
+
+        <div class="finale-top-question-wrap">
+          <h3 class="finale-central-question">
+            Does diversity, equity, and inclusion (DEI) ensure a culture of inclusion, understanding, and acceptance for all?
+          </h3>
+          <div class="finale-reset-row">
+            <button type="button" class="reset-doors-btn" id="resetDoorsBtn">
+              ↺ Reset Doors
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="coin-stage-grid">
+        <!-- LEFT FRAME: EMPLOYER -->
+        <div class="coin-side-column" id="employerColumn">
+          <div
+            class="coin-door-frame museum-frame-poster"
+            id="employerDoor"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Reveal Employer perspective artwork"
+          >
+            <div class="coin-door-img-wrap">
+              <img
+                src="J. Howard Miller, We Can Do It! (1943).jpg"
+                data-asset-id="employer"
+                alt="J. Howard Miller, We Can Do It! (1943) Westinghouse poster"
+                class="coin-door-img"
+              />
+              <div class="coin-door-overlay">
+                <span class="coin-door-label">employer</span>
+                <span class="coin-door-cue">CLICK TO REVEAL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="museum-placard finale-placard">
+            <span class="placard-artist">J. Howard Miller</span>
+            <span class="placard-title">We Can Do It!</span>, 1943
+            <span class="placard-meta">War Production Co-Ordinating Committee poster</span>
+          </div>
+        </div>
+
+        <!-- CENTER COLUMN: REVEALS ONLY AFTER BOTH SIDES ARE OPENED -->
+        <div class="coin-center-column">
+          <div class="center-oral-placard" id="oralSloganPlacard" aria-live="polite">
+            <p class="oral-prompt-text">
+              “I’d believe the word ‘we’ if the employer showed me
+              <span class="oral-blank-line" aria-label="blank line"></span>.”
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT FRAME: EMPLOYEE -->
+        <div class="coin-side-column" id="employeeColumn">
+          <div
+            class="coin-door-frame museum-frame-matted"
+            id="employeeDoor"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="Reveal Employee perspective artwork"
+          >
+            <div class="coin-door-img-wrap">
+              <img
+                src="Gordon Parks, American Gothic, Washington, D.C. (1942).jpeg"
+                data-asset-id="employee"
+                alt="Gordon Parks, American Gothic, Washington, D.C. (1942)"
+                class="coin-door-img"
+              />
+              <div class="coin-door-overlay">
+                <span class="coin-door-label">employee</span>
+                <span class="coin-door-cue">CLICK TO REVEAL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="museum-placard finale-placard">
+            <span class="placard-artist">Gordon Parks</span>
+            <span class="placard-title">American Gothic, Washington, D.C.</span>, 1942
+            <span class="placard-meta">Archival photograph</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       6. MINIMAL GALLERY COLOPHON FOOTER
+       ======================================================================== -->
+  <footer class="gallery-colophon">
+    WHO IS “WE”? // ENGLISH 1030 DIGITAL EXHIBITION // CURATED BY KYAN AUGUSTE
+  </footer>
+
+  <!-- ========================================================================
+       CURATOR ASSET LOADER FLOATING PILL & DRAWER (INDEXEDDB PERSISTENT)
+       ======================================================================== -->
+  <button
+    type="button"
+    class="curator-loader-pill"
+    id="openAssetDrawerBtn"
+    aria-label="Open Curator Asset Loader"
+  >
+    <span class="status-dot" id="assetStatusDot"></span>
+    <span id="assetPillText">Curator Asset Loader (0/12)</span>
+  </button>
+
+  <button
+    type="button"
+    class="presentation-restore-btn"
+    id="exitPresentationBtn"
+    title="Exit Presentation Mode"
+  >
+    Exit Presentation Mode
+  </button>
+
+  <div class="asset-drawer-backdrop" id="assetDrawerBackdrop"></div>
+
+  <aside
+    class="asset-drawer"
+    id="assetDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Curator Asset Loader"
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title">Curator Asset Loader</h2>
+      <button type="button" class="drawer-close-btn" id="closeAssetDrawerBtn">Close</button>
+    </div>
+
+    <div class="drawer-controls">
+      <p class="drawer-desc">
+        Select all 12 image files at once—filenames auto-match to every wall slot and save in your browser across refreshes.
+      </p>
+
+      <label class="bulk-upload-btn">
+        + Bulk Select Image Files (Select All 12)
+        <input type="file" id="bulkFileInput" multiple accept="image/*" hidden />
+      </label>
+
+      <div class="drawer-sub-actions">
+        <button type="button" class="drawer-mini-btn" id="togglePresentationBtn">
+          Presentation Mode (Hide UI)
+        </button>
+        <button type="button" class="drawer-mini-btn" id="clearAssetsBtn">
+          Clear Saved Cache
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-slot-list" id="drawerSlotList"></div>
+  </aside>
+
+  <!-- ========================================================================
+       FULL-SCREEN MUSEUM INSPECTION LIGHTBOX (EXHIBITS 1–3)
+       ======================================================================== -->
+  <div
+    class="lightbox-modal"
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Artwork detail inspection"
+  >
+    <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn">
+      Close [ESC]
+    </button>
+    <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script>
+    /**
+     * ==========================================================================
+     * 0. CURATOR ASSET LOADER & INDEXEDDB PERSISTENCE ENGINE
+     *    - Attempts to load relative filenames automatically when co-located.
+     *    - Intercepts missing images in sandboxed previews without broken icons.
+     *    - Allows bulk multi-file selection with fuzzy filename matching and
+     *      persists Data URLs inside IndexedDB across browser refreshes.
+     * ==========================================================================
+     */
+    const ASSET_SLOTS = [
+      {
+        id: 'cover',
+        label: 'Cover Entrance Photo',
+        filename: 'cover image.png',
+        keywords: ['cover']
+      },
+      {
+        id: 'glideshow',
+        label: 'Glideshow Hallway Backdrop',
+        filename: 'glideshow hallway.jpg',
+        keywords: ['glideshow', 'hallway']
+      },
+      {
+        id: 'biles',
+        label: 'Ex. 01 — Simone Biles (Paris 2024)',
+        filename: 'Simone Biles - Team Usa - Paris 2024.jpg',
+        keywords: ['biles', 'simone', 'paris']
+      },
+      {
+        id: 'wiley',
+        label: 'Ex. 01 — 1935 Wiley College Debate',
+        filename: '1935 willey college debate team.webp',
+        keywords: ['wiley', 'willey', 'debate', '1935']
+      },
+      {
+        id: 'aspiration',
+        label: 'Ex. 01 — Aaron Douglas, Aspiration',
+        filename: 'Aspiration, 1936, Oil Painting, Aaron Douglas.jpg',
+        keywords: ['aspiration', 'douglas', '1936']
+      },
+      {
+        id: 'sunshine',
+        label: 'Ex. 02 — Glenn Ligon, Warm Broad Glow',
+        filename: 'negro sunshine.jpeg',
+        keywords: ['sunshine', 'negro', 'glow']
+      },
+      {
+        id: 'pride',
+        label: 'Ex. 02 — Corporate Pride Marketing',
+        filename: 'woke marketing example.webp',
+        keywords: ['woke', 'marketing', 'pride', 'costello']
+      },
+      {
+        id: 'america',
+        label: 'Ex. 02 — Glenn Ligon, Double America',
+        filename: 'double america.jpg',
+        keywords: ['double', 'america']
+      },
+      {
+        id: 'audition',
+        label: 'Ex. 03 — Blind Audition Still',
+        filename: 'blind audition.jpg',
+        keywords: ['blind', 'audition', 'kessler']
+      },
+      {
+        id: 'lovers',
+        label: 'Ex. 03 — René Magritte, The Lovers',
+        filename: 'the-lovers-2.jpg',
+        keywords: ['lovers', 'magritte']
+      },
+      {
+        id: 'employer',
+        label: 'Finale — Employer (We Can Do It!)',
+        filename: 'J. Howard Miller, We Can Do It! (1943).jpg',
+        keywords: ['miller', 'we can do it', '1943', 'employer']
+      },
+      {
+        id: 'employee',
+        label: 'Finale — Employee (American Gothic)',
+        filename: 'Gordon Parks, American Gothic, Washington, D.C. (1942).jpeg',
+        keywords: ['parks', 'gothic', '1942', 'employee']
+      }
+    ];
+
+    const DB_NAME = 'SohoGalleryAssetsDB_v1';
+    const STORE_NAME = 'assets';
+    const loadedSources = {};
+
+    function openAssetDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function saveAssetToDB(slotId, dataUrl) {
+      try {
+        const db = await openAssetDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(dataUrl, slotId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {
+        // Fallback silently if IndexedDB is restricted
+      }
+    }
+
+    async function getAllAssetsFromDB() {
+      try {
+        const db = await openAssetDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const result = {};
+          const cursorReq = store.openCursor();
+          cursorReq.onsuccess = (e) => {
+            const cursor = e.target.result;
+            if (cursor) {
+              result[cursor.key] = cursor.value;
+              cursor.continue();
+            } else {
+              resolve(result);
+            }
+          };
+          cursorReq.onerror = () => resolve({});
+        });
+      } catch (e) {
+        return {};
+      }
+    }
+
+    async function clearAllAssetsFromDB() {
+      try {
+        const db = await openAssetDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function applyAssetSource(slotId, srcUrl) {
+      loadedSources[slotId] = srcUrl;
+
+      // Update all <img> tags bound to this slot
+      document.querySelectorAll(`img[data-asset-id="${slotId}"]`).forEach((imgEl) => {
+        imgEl.style.display = 'block';
+        imgEl.src = srcUrl;
+      });
+
+      // Hide fallback placeholder if present
+      document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fbEl) => {
+        fbEl.classList.remove('visible');
+      });
+
+      // Update lightbox trigger source if present
+      document.querySelectorAll(`.artwork-trigger[data-asset-id="${slotId}"]`).forEach((trig) => {
+        trig.setAttribute('data-lightbox-src', srcUrl);
+      });
+
+      updateAssetUI();
+    }
+
+    function markAssetMissing(slotId) {
+      delete loadedSources[slotId];
+
+      document.querySelectorAll(`img[data-asset-id="${slotId}"]`).forEach((imgEl) => {
+        // Keep cover/glideshow clean without broken icon; hide img
+        imgEl.style.display = 'none';
+      });
+
+      document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fbEl) => {
+        fbEl.classList.add('visible');
+      });
+
+      updateAssetUI();
+    }
+
+    function updateAssetUI() {
+      const count = Object.keys(loadedSources).length;
+      const pill = document.getElementById('openAssetDrawerBtn');
+      const pillText = document.getElementById('assetPillText');
+      if (pill && pillText) {
+        pillText.textContent = `Curator Asset Loader (${count}/${ASSET_SLOTS.length})`;
+        pill.classList.toggle('all-loaded', count === ASSET_SLOTS.length);
+      }
+
+      ASSET_SLOTS.forEach((slot) => {
+        const badge = document.getElementById(`slot-badge-${slot.id}`);
+        if (badge) {
+          const isReady = Boolean(loadedSources[slot.id]);
+          badge.textContent = isReady ? 'Loaded' : 'Missing';
+          badge.classList.toggle('ready', isReady);
+        }
+      });
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function matchFileToSlot(fileName) {
+      const clean = fileName.toLowerCase().replace(/[^a-z0-9]/g, '');
+      // 1. Exact normalized match
+      for (const slot of ASSET_SLOTS) {
+        const targetClean = slot.filename.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (clean === targetClean) return slot.id;
+      }
+      // 2. Keyword match
+      for (const slot of ASSET_SLOTS) {
+        for (const kw of slot.keywords) {
+          const cleanKw = kw.toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (clean.includes(cleanKw)) return slot.id;
+        }
+      }
+      return null;
+    }
+
+    async function handleSingleSlotUpload(slotId, file) {
+      if (!file) return;
+      const dataUrl = await readFileAsDataURL(file);
+      applyAssetSource(slotId, dataUrl);
+      await saveAssetToDB(slotId, dataUrl);
+    }
+
+    async function handleBulkFilesUpload(fileList) {
+      const files = Array.from(fileList || []);
+      for (const file of files) {
+        const matchedSlotId = matchFileToSlot(file.name);
+        if (matchedSlotId) {
+          const dataUrl = await readFileAsDataURL(file);
+          applyAssetSource(matchedSlotId, dataUrl);
+          await saveAssetToDB(matchedSlotId, dataUrl);
+        }
+      }
+    }
+
+    function buildDrawerSlotList() {
+      const listEl = document.getElementById('drawerSlotList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      ASSET_SLOTS.forEach((slot) => {
+        const row = document.createElement('div');
+        row.className = 'slot-item';
+
+        const info = document.createElement('div');
+        info.className = 'slot-info';
+
+        const nameRow = document.createElement('div');
+        nameRow.className = 'slot-name';
+        nameRow.innerHTML = `<span>${slot.label}</span> <span class="slot-status-badge" id="slot-badge-${slot.id}">Checking</span>`;
+
+        const hint = document.createElement('div');
+        hint.className = 'slot-file-hint';
+        hint.textContent = slot.filename;
+
+        info.appendChild(nameRow);
+        info.appendChild(hint);
+
+        const uploadLabel = document.createElement('label');
+        uploadLabel.className = 'slot-upload-label';
+        uploadLabel.textContent = 'Select File';
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.hidden = true;
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleSingleSlotUpload(slot.id, e.target.files[0]);
+          }
+        });
+
+        uploadLabel.appendChild(fileInput);
+        row.appendChild(info);
+        row.appendChild(uploadLabel);
+        listEl.appendChild(row);
+      });
+    }
+
+    async function initAssetSystem() {
+      buildDrawerSlotList();
+
+      // Wire up error/load listeners for relative disk paths
+      document.querySelectorAll('img[data-asset-id]').forEach((imgEl) => {
+        const slotId = imgEl.getAttribute('data-asset-id');
+        imgEl.addEventListener('load', () => {
+          if (imgEl.naturalWidth > 0) {
+            loadedSources[slotId] = imgEl.src;
+            document.querySelectorAll(`[data-fallback-for="${slotId}"]`).forEach((fb) => {
+              fb.classList.remove('visible');
+            });
+            updateAssetUI();
+          }
+        });
+        imgEl.addEventListener('error', () => {
+          if (!loadedSources[slotId]) {
+            markAssetMissing(slotId);
+          }
+        });
+      });
+
+      // Clicking any placeholder canvas opens single-file picker for that slot
+      document.querySelectorAll('[data-fallback-for]').forEach((fbEl) => {
+        const slotId = fbEl.getAttribute('data-fallback-for');
+        fbEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const tempInput = document.createElement('input');
+          tempInput.type = 'file';
+          tempInput.accept = 'image/*';
+          tempInput.onchange = (ev) => {
+            if (ev.target.files && ev.target.files[0]) {
+              handleSingleSlotUpload(slotId, ev.target.files[0]);
+            }
+          };
+          tempInput.click();
+        });
+      });
+
+      // Hydrate from IndexedDB if user previously loaded images
+      const savedAssets = await getAllAssetsFromDB();
+      Object.entries(savedAssets).forEach(([slotId, dataUrl]) => {
+        if (dataUrl) {
+          applyAssetSource(slotId, dataUrl);
+        }
+      });
+
+      // Check already-complete images on initial load
+      document.querySelectorAll('img[data-asset-id]').forEach((imgEl) => {
+        const slotId = imgEl.getAttribute('data-asset-id');
+        if (imgEl.complete) {
+          if (imgEl.naturalWidth > 0) {
+            loadedSources[slotId] = imgEl.src;
+          } else if (!loadedSources[slotId]) {
+            markAssetMissing(slotId);
+          }
+        }
+      });
+
+      updateAssetUI();
+    }
+
+    // Drawer & Presentation Mode Controls
+    const assetDrawer = document.getElementById('assetDrawer');
+    const assetDrawerBackdrop = document.getElementById('assetDrawerBackdrop');
+    const openAssetDrawerBtn = document.getElementById('openAssetDrawerBtn');
+    const closeAssetDrawerBtn = document.getElementById('closeAssetDrawerBtn');
+    const bulkFileInput = document.getElementById('bulkFileInput');
+    const clearAssetsBtn = document.getElementById('clearAssetsBtn');
+    const togglePresentationBtn = document.getElementById('togglePresentationBtn');
+    const exitPresentationBtn = document.getElementById('exitPresentationBtn');
+
+    function openDrawer() {
+      assetDrawer.classList.add('open');
+      assetDrawerBackdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      assetDrawer.classList.remove('open');
+      assetDrawerBackdrop.classList.remove('open');
+    }
+
+    openAssetDrawerBtn.addEventListener('click', openDrawer);
+    closeAssetDrawerBtn.addEventListener('click', closeDrawer);
+    assetDrawerBackdrop.addEventListener('click', closeDrawer);
+
+    bulkFileInput.addEventListener('change', (e) => {
+      handleBulkFilesUpload(e.target.files);
+      e.target.value = '';
+    });
+
+    clearAssetsBtn.addEventListener('click', async () => {
+      await clearAllAssetsFromDB();
+      ASSET_SLOTS.forEach((slot) => {
+        delete loadedSources[slot.id];
+        document.querySelectorAll(`img[data-asset-id="${slot.id}"]`).forEach((imgEl) => {
+          imgEl.style.display = 'block';
+          imgEl.src = slot.filename;
+        });
+      });
+      updateAssetUI();
+    });
+
+    togglePresentationBtn.addEventListener('click', () => {
+      closeDrawer();
+      document.body.classList.add('presentation-mode');
+    });
+
+    exitPresentationBtn.addEventListener('click', () => {
+      document.body.classList.remove('presentation-mode');
+    });
+
+    initAssetSystem();
+
+    /**
+     * ==========================================================================
+     * 1. ISOLATED GLIDESHOW SCROLL ENGINE (CURATOR'S STATEMENT ONLY)
+     *    Pins `glideshow hallway.jpg`, scales smoothly from 1.00 -> 1.08,
+     *    and glides the sharp-edged Curator's Statement card smoothly across
+     *    the left-center viewport before exiting into Exhibit 01.
+     * ==========================================================================
+     */
+    const glideshowTrack = document.getElementById('glideshowTrack');
+    const glideshowBgImg = document.getElementById('glideshowBgImg');
+    const curatorCard = document.getElementById('curatorCard');
+
+    let scrollTicking = false;
+
+    function updateGlideshow() {
+      if (!glideshowTrack || !glideshowBgImg || !curatorCard) return;
+
+      const rect = glideshowTrack.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+      const totalScrollable = rect.height - viewportH;
+
+      if (totalScrollable <= 0) return;
+
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
+
+      // Gentle background scale: 1.00 -> 1.08
+      const bgScale = 1 + progress * 0.08;
+      glideshowBgImg.style.transform = `scale(${bgScale.toFixed(4)})`;
+
+      // Card entrance, linger, and exit trajectory
+      let translateYvh = 0;
+      let opacity = 1;
+
+      if (progress < 0.28) {
+        const t = progress / 0.28;
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        translateYvh = 62 * (1 - easeOut) + 2 * easeOut;
+        opacity = Math.min(1, t * 1.65);
+      } else if (progress <= 0.72) {
+        const t = (progress - 0.28) / 0.44;
+        translateYvh = 2 - t * 4;
+        opacity = 1;
+      } else {
+        const t = (progress - 0.72) / 0.28;
+        const easeIn = Math.pow(t, 2);
+        translateYvh = -2 - easeIn * 68;
+        opacity = Math.max(0, 1 - t * 1.15);
+      }
+
+      curatorCard.style.transform = `translate3d(0, calc(-50% + ${translateYvh.toFixed(2)}vh), 0)`;
+      curatorCard.style.opacity = opacity.toFixed(3);
+
+      scrollTicking = false;
+    }
+
+    function requestGlideshowFrame() {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateGlideshow);
+        scrollTicking = true;
+      }
+    }
+
+    window.addEventListener('scroll', requestGlideshowFrame, { passive: true });
+    window.addEventListener('resize', requestGlideshowFrame);
+    window.addEventListener('load', updateGlideshow);
+    updateGlideshow();
+
+    /**
+     * ==========================================================================
+     * 2. INTERACTIVE FINALE: 2 SIDES OF A COIN (EMPLOYER VS. EMPLOYEE)
+     *    - Clicking either frosted door unblurs that artwork and reveals its
+     *      authentic museum placard.
+     *    - Only when BOTH sides have been revealed does the center oral
+     *      discussion prompt fade in between them.
+     * ==========================================================================
+     */
+    const employerDoor = document.getElementById('employerDoor');
+    const employeeDoor = document.getElementById('employeeDoor');
+    const employerColumn = document.getElementById('employerColumn');
+    const employeeColumn = document.getElementById('employeeColumn');
+    const oralSloganPlacard = document.getElementById('oralSloganPlacard');
+    const resetDoorsBtn = document.getElementById('resetDoorsBtn');
+
+    const doorState = {
+      employer: false,
+      employee: false
+    };
+
+    function syncCoinStage() {
+      employerDoor.classList.toggle('revealed', doorState.employer);
+      employerColumn.classList.toggle('is-open', doorState.employer);
+      employerDoor.setAttribute('aria-expanded', String(doorState.employer));
+
+      employeeDoor.classList.toggle('revealed', doorState.employee);
+      employeeColumn.classList.toggle('is-open', doorState.employee);
+      employeeDoor.setAttribute('aria-expanded', String(doorState.employee));
+
+      // Show reset button once at least one door is opened
+      const anyOpened = doorState.employer || doorState.employee;
+      resetDoorsBtn.classList.toggle('visible', anyOpened);
+
+      // Unlock the center oral slogan ONLY when BOTH sides are revealed
+      const bothOpened = doorState.employer && doorState.employee;
+      oralSloganPlacard.classList.toggle('unlocked', bothOpened);
+    }
+
+    function toggleDoor(side) {
+      if (doorState[side]) {
+        // Once revealed, clicking the artwork opens it full-size in the lightbox
+        const doorEl = side === 'employer' ? employerDoor : employeeDoor;
+        const imgEl = doorEl.querySelector('img[data-asset-id]');
+        const assetId = imgEl ? imgEl.getAttribute('data-asset-id') : null;
+        const liveSrc =
+          (imgEl && imgEl.currentSrc) ||
+          (imgEl && imgEl.getAttribute('src')) ||
+          (assetId && loadedSources[assetId]);
+        const caption =
+          side === 'employer'
+            ? 'J. Howard Miller — We Can Do It! (1943), War Production Co-Ordinating Committee poster'
+            : 'Gordon Parks — American Gothic, Washington, D.C. (1942), Archival photograph';
+        if (liveSrc) {
+          openLightbox(liveSrc, caption);
+        }
+        return;
+      }
+      doorState[side] = true;
+      syncCoinStage();
+    }
+
+    employerDoor.addEventListener('click', () => toggleDoor('employer'));
+    employerDoor.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDoor('employer');
+      }
+    });
+
+    employeeDoor.addEventListener('click', () => toggleDoor('employee'));
+    employeeDoor.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleDoor('employee');
+      }
+    });
+
+    resetDoorsBtn.addEventListener('click', () => {
+      doorState.employer = false;
+      doorState.employee = false;
+      syncCoinStage();
+    });
+
+    /**
+     * ==========================================================================
+     * 3. MUSEUM ARTWORK INSPECTION LIGHTBOX (EXHIBITS 1–3 & REVEALED DOORS)
+     * ==========================================================================
+     */
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const artworkTriggers = document.querySelectorAll('.artwork-trigger');
+
+    function openLightbox(src, caption) {
+      if (!src) return;
+      lightboxImg.style.display = 'block';
+      lightboxImg.onerror = () => {
+        lightboxImg.style.display = 'none';
+      };
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightboxModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    artworkTriggers.forEach((trigger) => {
+      const handleInspect = () => {
+        const assetId = trigger.getAttribute('data-asset-id');
+        const innerImg = trigger.querySelector('img[data-asset-id]');
+        const caption = trigger.getAttribute('data-lightbox-caption');
+
+        // Always resolve the freshest hydrated Data URL or active image src
+        const liveSrc =
+          (assetId && loadedSources[assetId]) ||
+          (innerImg && innerImg.currentSrc) ||
+          (innerImg && innerImg.getAttribute('src')) ||
+          trigger.getAttribute('data-lightbox-src');
+
+        if (liveSrc) {
+          openLightbox(liveSrc, caption);
+        }
+      };
+
+      trigger.addEventListener('click', handleInspect);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleInspect();
+        }
+      });
+    });
+
+    lightboxCloseBtn.addEventListener('click', closeLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxModal.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+
+    /**
+     * ==========================================================================
+     * 4. ACTIVE NAVIGATION HIGHLIGHTING ON SCROLL
+     * ==========================================================================
+     */
+    const navLinks = document.querySelectorAll('.gallery-nav a');
+    const observedSections = [
+      document.getElementById('entrance'),
+      document.getElementById('glideshowTrack'),
+      document.getElementById('exhibit-1'),
+      document.getElementById('exhibit-2'),
+      document.getElementById('exhibit-3'),
+      document.getElementById('finale')
+    ];
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    observedSections.forEach((sec) => {
+      if (sec) sectionObserver.observe(sec);
+    });
+  </script>
+</body>
+</html>
